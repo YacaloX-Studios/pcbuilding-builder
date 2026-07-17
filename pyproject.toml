@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pcbuilding-builder"
+dynamic = ["version"]
+description = "Automated PC build generator with budget allocation pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "YacaloX Studios"}]
+keywords = ["pc", "building", "builder", "budget"]
+dependencies = [
+    "pcbuilding-core @ git+https://github.com/YacaloX-Studios/pcbuilding-core.git@main",
+    "pcbuilding-database @ git+https://github.com/YacaloX-Studios/pcbuilding-database.git@master",
+    "pcbuilding-compatibility @ git+https://github.com/YacaloX-Studios/pcbuilding-compatibility.git@master",
+    "pcbuilding-benchmark @ git+https://github.com/YacaloX-Studios/pcbuilding-benchmark.git@master",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/YacaloX-Studios/pcbuilding-builder"
+Repository = "https://github.com/YacaloX-Studios/pcbuilding-builder"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.version]
+path = "src/pcbuilding_builder/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pcbuilding_builder"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
